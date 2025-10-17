@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-image: url("sf2-ryu-stage-animated.gif");
+            background-repeat: no-repeat;
+            background-size: 167%;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        #matsuda {
+            position: absolute;
+            height: 400px;
+            top: 300px;
+            left: 40px;
+        }
+
+        #ryu {
+            position: absolute;
+            transform: scaleX(-1);
+            height: 400px;
+            top: 300px;
+            left: 1150px;
+        }
+
+        #barramatsuda, #barraryu {
+            position: fixed;
+            height: 50px;
+            top: 10px;
+            width: 400px;
+        }
+
+        #barramatsuda {
+            left: 230px;
+        }
+
+        #barraryu {
+            left: 900px;
+        }
+
+        #portraitmatsuda, #ryuportrait {
+            position: fixed;
+            border-radius: 100px;
+        }
+
+        #portraitmatsuda {
+            top: 40px;
+            left: 50px;
+            height: 200px;
+        }
+
+        #ryuportrait {
+            top: 60px;
+            left: 1300px;
+            height: 150px;
+        }
+
+        #vs {
+            position: fixed;
+            top: 50px;
+            left: 650px;
+            height: 200px;
+        }
+
+        #resultado {
+            margin-left: 620px;
+            margin-top: 250px;
+            background-color: white;
+            border-radius: 20px;
+            padding: 20px;
+            display: inline-block;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="barradois"></div>
+    <img id="matsuda" src="sean-ts-stance.gif">
+    <img id="ryu" src="ryu-ts-stance.gif">
+    <audio id="theme" src="the-beep---street-fighter-iii-3rd-strike-ost-extended.mp3"></audio>
+    <audio id="angry" src="Street Fighter Sean Voice Clips [NoEVwRLqtEM] (mp3cut.net).mp3"></audio>
+    <audio id="kick" src="Street Fighter Sean Voice Clips [NoEVwRLqtEM] (mp3cut.net) (1).mp3"></audio>
+    <audio id="ryudeath" src="Street Fighter _Ryu K (mp3cut.net).mp3"></audio>
+    <audio id="hit" src="Street Fighter II Ryu Voice Clips [VVNBRQtZ8iQ] (mp3cut.net).mp3"></audio>
+    <audio id="deathmatsuda" src="Street Fighter Sean Voice Clips [NoEVwRLqtEM] (mp3cut.net) (4).mp3"></audio>
+    <progress id="barramatsuda" value="100" max="100"></progress>
+    <img id="vs" src="OIP__13_-removebg-preview.png">
+    <img id="portraitmatsuda" src="Sf3sean.webp">
+    <progress id="barraryu" value="100" max="100"></progress>
+    <img id="ryuportrait" src="OIP (14).webp">
+    <h1 id="resultado"></h1>
+    <audio id="parry" src="Street Fighter Sean Voice Clips [NoEVwRLqtEM] (mp3cut.net) (3).mp3"></audio>
+    <audio id="hitmatusda" src="Street Fighter Sean Voice Clips [NoEVwRLqtEM] (1) (mp3cut.net) (2).mp3"></audio>
+
+    <script>
+        var hitmatusda = document.getElementById("hitmatusda")
+        var resultado = document.getElementById("resultado")
+        var deathmatsuda = document.getElementById("deathmatsuda")
+        var parrymatsuda = false
+        animacaoryu = false
+        var ryupx = 0
+        var yryuve = 10
+        var bloqueios = 25
+        var animacao = false
+        var vidainimigo = 500
+        var suavida = 500
+        var andarpratras
+        var velocidade = 10
+        var posicaox = 0
+        var matsuda = document.getElementById("matsuda")
+        var andar = false
+        var theme = document.getElementById("theme")
+        var angry = document.getElementById("angry")
+        var kick = document.getElementById("kick")
+        var parry = document.getElementById("parry")
+        var ryu = document.getElementById("ryu")
+        var ryudeath = document.getElementById("ryudeath")
+        var hit = document.getElementById("hit")
+        var gameover = false
+        var parryryu =  false
+        
+        function andardireita() {
+            if (andar && !animacao) {
+                posicaox += velocidade
+                matsuda.style.left = posicaox + "px"
+            }
+            requestAnimationFrame(andardireita)
+        }
+        document.addEventListener("keydown",function(Event) {
+            if (gameover) return
+            if(Event.key === "D" || Event.key === "d") {
+                animacao = false
+                if (!andar) {
+                    matsuda.src = "sean-walk.gif"
+                    andar = true
+                }
+            }
+        })
+        andardireita()
+        document.addEventListener("keyup",function(Event) {
+            if (gameover) return
+            if(Event.key === "D" || Event.key === "d") {
+                theme.play()
+                animacao = false
+                andar = false
+                matsuda.src = "sean-ts-stance.gif"
+            }
+        })
+        function andaresquerda() {
+            if (andarpratras && !animacao) {
+                 if (gameover) return
+                posicaox -= velocidade
+                matsuda.style.left = posicaox + "px"
+            }
+            requestAnimationFrame(andaresquerda)
+        }
+        var animaa = document.addEventListener("keydown",function(Event) {
+            if (gameover) return
+            if ((Event.key === "A" || Event.key === "a") && !animacao) {
+                theme.play()
+                animacao = false
+                if (!andarpratras) {
+                    matsuda.src = "sean-walkb.gif"
+                    andarpratras = true
+                }
+            }
+        })
+        animaa = document.addEventListener("keyup",function(Event) {
+            if (gameover) return
+            if ((Event.key === "A" || Event.key === "a") && !animacao) {
+                andarpratras = false
+                matsuda.src = "sean-ts-stance.gif"
+            }
+        })
+        andaresquerda()
+        document.addEventListener("keydown",function(Event) {
+            if (gameover) return
+            if ((Event.key === "z") && !animacao) {
+                angry.play()
+                theme.play()
+                matsuda.src = "sean-intro1.gif"
+                animacao = true
+                setTimeout(() => {
+                    matsuda.src = "sean-ts-stance.gif"
+                    animacao = false
+                }, 2000)
+            }
+        })
+        document.addEventListener("keydown",function(Event) {
+            if ((Event.key === "e" || Event.key === "E") && !animacao) {
+                if (gameover) return
+                var ryubouncing = ryu.getBoundingClientRect()
+                var matsudabouncing = matsuda.getBoundingClientRect()
+                matsuda.src = "sean-hp.gif"
+                if ( matsudabouncing.right > ryubouncing.left &&
+                     matsudabouncing.left < ryubouncing.right &&
+                     matsudabouncing.bottom > ryubouncing.top &&
+                     matsudabouncing.top < ryubouncing.bottom ) {
+                    if (!parryryu) {
+                          setTimeout(() => { ryu.style.opacity = "0" }, 50)
+                          setTimeout(() => { ryu.style.opacity = "1" }, 70)
+                          setTimeout(() => { ryu.style.opacity = "0" }, 100)
+                          setTimeout(() => { ryu.style.opacity = "1" }, 120)
+                        var barraryu = document.getElementById("barraryu")
+                        barraryu.value -= 10
+                        vidainimigo -= 50
+                    }
+                    if (vidainimigo >= 0) {
+                        hit.play()
+                    }
+                    if (vidainimigo <= 0) {
+                         resultado.innerHTML = "MATSUDA VENCEU"
+                        resultado.style.opacity = "1"
+                        gameover = true
+                        animacao = true
+                        setTimeout(() => {
+                            ryu.remove()
+                        }, 2500)
+                        ryudeath.play()
+                        setTimeout(() => {
+                            ryu.src = "ryu-twist.gif"
+                        }, 800);
+                    }
+                }
+                kick.play()
+                animacao = true
+                setTimeout(() => {
+                    animacao = false
+                    matsuda.src = "sean-ts-stance.gif"
+                }, 600)
+            }
+        })
+        document.addEventListener("keydown",function(Event) {
+            if (gameover) return
+            if ((Event.key === "f" || Event.key === "F") && !animacao) {
+                parrymatsuda = true
+                animacao = true
+                bloqueios--
+                matsuda.src = "sean-parry.gif"
+                parry.play()
+                 setTimeout(() => {
+                    parrymatsuda = false
+                }, 700);
+                setTimeout(() => {
+                    matsuda.src = "sean-ts-stance.gif"
+                    animacao = false
+                }, 400)
+            }
+        })
+        var ryuposx = 1150
+        var ryuandar = false
+        var ryuback = false
+        var ryuvel = 10
+
+        function moverRyuDireita() {
+            if (ryuandar && !animacaoryu) {
+                ryuposx += ryuvel
+                ryu.style.left = ryuposx + "px"
+            }
+            requestAnimationFrame(moverRyuDireita)
+        }
+        moverRyuDireita()
+
+        function moverRyuEsquerda() {
+            if (ryuback && !animacaoryu) {
+                ryuposx -= ryuvel
+                ryu.style.left = ryuposx + "px"
+            }
+            requestAnimationFrame(moverRyuEsquerda)
+        }
+        moverRyuEsquerda()
+
+        document.addEventListener("keydown",function(Event) {
+            if (gameover) return
+            if ((Event.key === "ArrowRight") && !animacaoryu) {
+                if (!ryuandar) {
+                    ryu.src = "ryu-walkb.gif"
+                    ryuandar = true
+                }
+            }
+            if ((Event.key === "ArrowLeft") && !animacaoryu) {
+                theme.play()
+                if (!ryuback) {
+                    ryu.src = "ryu-walkf.gif"
+                    ryuback = true
+                }
+            }
+        })
+
+        document.addEventListener("keyup",function(Event) {
+            if (gameover) return
+            if ((Event.key === "ArrowRight") && !animacaoryu) {
+                if (vidainimigo <= 0) {
+                    animacaoryu = true
+                }
+                ryuandar = false
+                ryu.src = "ryu-ts-stance.gif"
+            }
+            if (Event.key === "ArrowLeft") {
+                if (vidainimigo <= 0) {
+                    animacaoryu = true
+                }
+                ryuback = false
+                ryu.src = "ryu-ts-stance.gif"
+            }
+        })
+
+        document.addEventListener("keydown", function(Event) {
+            if (gameover) return
+
+            // --- ataque para cima ---
+            if (Event.key === "ArrowUp" && !animacaoryu && !ryuandar && !ryuback) {
+                animacaoryu = true
+                parryryu = true
+                hit.play();
+                ryu.src = "ryu-stomp.gif"
+                setTimeout(() => {
+                    ryu.src = "ryu-ts-stance.gif"
+                    animacaoryu = false
+                }, 600)
+
+                setTimeout(() => {
+                    parryryu = false
+                }, 700)
+            }
+
+            // --- ataque para baixo ---
+            if (Event.key === "ArrowDown" && !animacaoryu && !ryuandar && !ryuback){
+                var matsudabouncing = matsuda.getBoundingClientRect()
+                var ryubouncing = ryu.getBoundingClientRect()
+                animacaoryu = true
+      
+                if (matsudabouncing.right > ryubouncing.left &&
+                    matsudabouncing.left < ryubouncing.right &&
+                    matsudabouncing.bottom > ryubouncing.top &&
+                    matsudabouncing.top < ryubouncing.bottom) {
+
+                    if (!parrymatsuda) {
+                        hitmatusda.play()
+                        setTimeout(() => { matsuda.style.opacity = "0" }, 50)
+                        setTimeout(() => { matsuda.style.opacity = "1" }, 70)
+                        setTimeout(() => { matsuda.style.opacity = "0" }, 100)
+                        setTimeout(() => { matsuda.style.opacity = "1" }, 120)
+                        var barramatsuda = document.getElementById("barramatsuda")
+                        barramatsuda.value -= 10
+                        suavida -= 50
+                        if (suavida <= 0) {
+                            resultado.style.opacity = "1"
+                            resultado.innerHTML = "RYU VENCEU"
+                            deathmatsuda.play()
+                            gameover = true
+                            setTimeout(() => {
+                                matsuda.remove()
+                            }, 2000);
+                            setTimeout(() => {
+                                matsuda.src = "sean-slam.gif"
+                            }, 800);
+                        }
+                    }
+                    setTimeout(() => {
+                        animacaoryu = false
+                        ryu.src = "ryu-ts-stance.gif"
+                    }, 600);
+                }
+                hit.play()
+                if (vidainimigo <= 0) {
+                    animacaoryu = true
+                }
+                animacaoryu = true
+                ryu.src = "ryu-mp.gif"
+                setTimeout(()=> {
+                    ryu.src = "ryu-ts-stance.gif"
+                    animacaoryu = false
+                }, 600)
+            }
+
+            // --- animação especial (; tecla) ---
+            if (Event.key === ";" && !animacaoryu && !ryuandar && !ryuback) {
+                animacaoryu = true
+                ryu.src = "ryu-cfe-tie.gif"
+                setTimeout(() => {
+                    ryu.src = "ryu-ts-stance.gif"
+                    animacaoryu = false
+                },1000)
+            }
+        })
+    </script>
+</body>
+</html>

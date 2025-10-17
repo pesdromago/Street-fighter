@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUA SENHA SECRETA</title>
+    <style>
+        body {
+            background-color: black;
+        }
+    .divum {
+        padding: 20px;
+        background-color: white;
+        margin-top: 300px;
+        display: inline-block;
+        margin-left: 550px;
+        border-radius: 20px;
+    }
+    #texto {
+        padding: 5px;
+        display: inline-block;
+    }
+    .botao {
+    position: absolute;
+    margin-top: 80px;
+    margin-left: -200px;
+    border-radius: 20px;
+    }
+    </style>
+</head>
+<body>
+    <div class="divum">
+       <h1 id="texto">Revele sua senha secreta</h1>
+       <button class="botao" onclick="senha()">Revelar</button>
+       <h1 id="senhanumeros"></h1>
+    </div>
+    <script>
+        var senhanumeros =  document.getElementById("senhanumeros")
+        var texto = document.getElementById("texto")
+   setInterval(() => {
+    texto.style.backgroundColor = "gray"
+   },300);
+   setInterval(() => {
+    texto.style.backgroundColor = "yellow"
+   },600);
+ var letrasMaiusculas = [
+  "A","B","C","D","E","F","G","H","I","J","K","L","M",
+  "N","O","P","Q","R","S","T","U","V","W","X","Y","Z"
+]   
+var letrasMinusculas = [
+  "a","b","c","d","e","f","g","h","i","j","k","l","m",
+  "n","o","p","q","r","s","t","u","v","w","x","y","z"
+]
+var simbolos = [
+  "!","@","#","$","%","^","&","*","(",")",
+  "_","+", "-", "=", "[", "]", "{", "}", "|",
+  ";", ":", "'", "\"", ",", ".", "<", ">", "?",
+  "/", "`", "~", "\\"
+]
+var numeros = [
+  "0","1","2","3","4","5","6","7","8","9"
+]
+
+   function senha() {
+   var primeirodigito = Math.floor(Math.random() * letrasMaiusculas.length)
+   var primeiraletra = letrasMaiusculas[primeirodigito]
+   var segundodigito = Math.floor(Math.random() * letrasMinusculas.length)
+   var segundaletra = letrasMinusculas[segundodigito]
+   var terceirodigito = Math.floor(Math.random() * simbolos.length)
+   var terceiraletra = simbolos[terceirodigito]
+   var quartodigito = Math.floor(Math.random() * numeros.length)
+   var quintodigito = Math.floor(Math.random() * letrasMinusculas.length)
+   var sextodigito = Math.floor(Math.random() * simbolos.length)
+   var setimodigito = Math.floor(Math.random() * numeros.length)
+   var oitavodigito = Math.floor(Math.random() * simbolos.length)
+   var nonodigito = Math.floor(Math.random() * numeros.length)
+   var quartaletra = numeros[quartodigito]
+   var quintaletra = letrasMaiusculas[quartodigito]
+   var sextaletra = simbolos[sextodigito]
+   var setimaletra = numeros[setimodigito]
+   var oitavaletra = simbolos[oitavodigito]
+   var nonaletra = numeros[nonodigito]
+   senhanumeros.innerHTML = primeiraletra + segundaletra + terceiraletra + quartaletra + quintaletra + sextaletra + setimaletra + oitavaletra + nonaletra
+   }
+    </script>
+</body>
+</html>
